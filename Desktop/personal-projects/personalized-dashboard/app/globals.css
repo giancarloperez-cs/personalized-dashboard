@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color palette */
+  --color-forest: #0b1a1a;
+  --color-sage:   #7a9a8a;
+  --color-bright: #d4e8d8;
+  --color-accent: #4ade80;
+  --color-dim:    #5a7a6a;
+  --color-error:  #f87171;
+
+  /* Single font */
+  --font-mono: "Geist Mono", monospace;
+
+  /* Named animations */
+  --animate-blink:     blink 1.2s step-end infinite;
+  --animate-pulse-dot: pulse-dot 3s ease-in-out infinite;
+}
+
+/* ── keyframes ─────────────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* used via inline style — not a Tailwind utility */
+@keyframes scan {
+  0%   { top: -1px; }
+  100% { top: 100dvh; }
+}
+
+@keyframes glow-drift {
+  0%, 100% { transform: translate(0,    0)    scale(1);    }
+  33%       { transform: translate(40px, -30px) scale(1.06); }
+  66%       { transform: translate(-30px, 20px) scale(0.94); }
+}
+
+/* ── base ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  background: #0b1a1a;
+  color: #7a9a8a;
+  font-family: "Geist Mono", monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* scrollbar */
+::-webkit-scrollbar          { width: 3px; height: 3px; }
+::-webkit-scrollbar-track    { background: transparent; }
+::-webkit-scrollbar-thumb    { background: rgba(74,222,128,0.10); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(74,222,128,0.22); }
+
+/* selection */
+::selection { background: rgba(74,222,128,0.18); color: #d4e8d8; }
+
+/* inputs inherit font */
+input, textarea, select {
+  font-family: "Geist Mono", monospace;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+/* remove number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
